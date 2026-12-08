@@ -228,7 +228,7 @@
     const matches=[...doc.querySelectorAll('img')].filter(img=>img.getAttribute('src')===selectedSource);
     if(!matches.length)throw new Error('もう一方の言語に対応する写真が見つかりません。AIに日英セットでの差し替えを依頼してください。');
     for(const img of matches){img.setAttribute('src',url);for(const attr of ['srcset','sizes','data-src','width','height'])img.removeAttribute(attr);const a=img.closest('a[data-lightbox]');if(a)a.setAttribute('href',url);}
-    state.drafts[other]=doc.body.innerHTML;post({type:'image',url:attr(url,GH.toDisplay)});$('image-url').value=url;
+    state.drafts[other]=doc.body.innerHTML;const shown=attr(url,GH.toDisplay);post({type:'image',url:shown});state.selected={...state.selected,src:shown};$('image-url').value=url;
   }
   $('apply-image-url').addEventListener('click',()=>{try{requireReady();changePhoto(safeURL($('image-url').value));}catch(error){message(error.message);}});
   $('image-file').addEventListener('change',async()=>{const file=$('image-file').files[0];if(!file)return;try{
