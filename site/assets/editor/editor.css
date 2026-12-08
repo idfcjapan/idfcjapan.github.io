@@ -252,3 +252,10 @@ details>summary{cursor:pointer;font-size:12px;font-weight:600;line-height:1.7;mi
 .token-help{margin-top:18px}.token-help .direct-steps{font-size:12px}.token-help .direct-steps a{text-decoration:underline}
 .account-name{margin-left:12px;font-size:12px;color:#67808b}
 .branch-note{margin:0;padding:8px 16px;background:#fff6dc;color:#6b4e00;font-size:12px;border-bottom:1px solid #f0dfa8}
+.preview-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-buttons button{font-size:12px}
+.preview-buttons button[aria-pressed=true]{background:#e4eef4;border-color:#719bb8;color:#234e70}
+.language-switch{display:inline-flex}
+.language-switch button{border-radius:0}
+.language-switch button:first-child{border-radius:6px 0 0 6px}
+.language-switch button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}

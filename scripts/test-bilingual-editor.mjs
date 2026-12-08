@@ -75,7 +75,7 @@ try{
   equal((await request(imageURL)).status,200,'Uploaded photo publicly accessible');
   equal((await request(api+'upload',{method:'POST',auth:true,body:new TextEncoder().encode('<svg onload="alert(1)"></svg>')})).status,400,'Active upload rejected');
   const preview=await request(api+'preview?path=%2Fen%2F',{auth:true});equal(preview.status,200,'Authenticated English preview works');check((await preview.text()).includes('preview.js?v=20261017-pair1'),'New preview version loaded');
-  const shell=await (await request('/edit/')).text();check(shell.includes('pair-reviewed')&&!shell.includes('日本語と英語は別々'),'Editor explains paired workflow');
+  const shell=await (await request('/edit/')).text();check(shell.includes('data-preview-language')&&!shell.includes('日本語と英語は別々'),'Editor explains paired workflow');
   await mf.dispose();mf=new Miniflare(settings);
   equal((await get(api+'page?path=%2Fen%2F')).html,record.html,'Pair survives service restart');equal((await request(imageURL)).status,200,'Photos survive restart');
   equal((await request(api+'logout',{method:'POST',auth:true})).status,200,'Logout works');equal((await request(api+'session',{auth:true})).status,401,'Revoked session rejected');

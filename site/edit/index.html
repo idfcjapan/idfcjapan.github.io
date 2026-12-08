@@ -8,9 +8,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>IDFC ページ編集</title>
   <link rel="icon" href="/assets/images/idfc-logo.svg">
-  <link rel="stylesheet" href="/assets/editor/editor.css?v=20261110-github1">
+  <link rel="stylesheet" href="/assets/editor/editor.css?v=20261208-lang3">
   <script src="/assets/editor/github.js?v=20261110-github1" defer></script>
-  <script src="/assets/editor/editor.js?v=20261208-photo2" defer></script>
+  <script src="/assets/editor/editor.js?v=20261208-lang3" defer></script>
   <script src="/assets/editor/direct.js?v=20261110-github1" defer></script>
 </head>
 <body>
@@ -84,8 +84,6 @@
           </details>
           <p id="ai-status" class="ai-status" role="status" aria-live="polite"></p>
           <p class="language-note">日本語と英語をセットで編集し、一度に保存・公開します。言語を切り替えても編集中の内容は残ります。文章の翻訳はAIに依頼するか、両言語を手動で編集してください。外部の翻訳APIは使用しません。写真の差し替えは両言語共通です。</p>
-          <p id="pair-status" class="hint" role="status">日本語と英語の両方を確認してください。</p>
-          <label class="pair-review"><input id="pair-reviewed" type="checkbox" disabled>日本語と英語の両方を確認しました</label>
         </section>
         <details class="manual-panel"><summary>自分で文章・写真を調整する</summary>
           <p class="hint">右側の文章を押して入力できます。写真やリンクを選ぶと、以下で変更できます。文字の書式はプレビュー上の「手動の書式設定」を開いてください。</p>
@@ -94,7 +92,7 @@
         <button id="reload" type="button">最新の保存内容を読み直す</button><button id="download-draft" type="button">編集内容を控えに保存</button>
       </aside>
       <main class="editor-canvas">
-        <div class="preview-heading"><span>プレビュー <span id="ai-preview-label" class="preview-badge" hidden>AIの提案・未公開</span></span><button id="mobile-preview" type="button" aria-pressed="false">スマホ表示</button></div>
+        <div class="preview-heading"><span>プレビュー <span id="ai-preview-label" class="preview-badge" hidden>AIの提案・未公開</span></span><span class="preview-buttons"><span class="language-switch" role="group" aria-label="プレビューの言語"><button type="button" data-preview-language="ja" aria-pressed="true">日本語</button><button type="button" data-preview-language="en" aria-pressed="false">English</button></span><button id="mobile-preview" type="button" aria-pressed="false">スマホ表示</button></span></div>
         <details class="manual-toolbar"><summary>手動の書式設定</summary><div class="toolbar" aria-label="文字の書式"><button type="button" data-command="bold" aria-label="太字"><strong>B</strong></button><button type="button" data-command="italic" aria-label="斜体"><em>I</em></button><button type="button" data-command="underline" aria-label="下線"><u>U</u></button><button type="button" data-command="formatBlock" data-value="p">本文</button><button type="button" data-command="formatBlock" data-value="h2">見出し</button><button type="button" data-command="insertUnorderedList">箇条書き</button><button type="button" data-command="justifyLeft">左寄せ</button><button type="button" data-command="justifyCenter">中央</button><label class="color-control">文字色<input type="color" id="text-color" value="#234e70"></label><button type="button" data-command="undo">元に戻す</button><button type="button" data-command="redo">やり直す</button></div></details>
         <div id="editor-message" class="editor-message" role="alert" hidden></div>
         <div class="frame-area"><iframe id="preview" title="編集中のページ" src="about:blank"></iframe><div id="frame-loading" class="frame-loading">読み込み中…</div></div>

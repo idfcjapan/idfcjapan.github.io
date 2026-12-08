@@ -17,13 +17,10 @@
   const title = () => state.pages.find(p=>p.path===state.path)?.title.replace(/\s*[-|]\s*IDFC.*$/,'') || basePath(state.path);
   const attr = (html,convert) => convert('<img src="'+html.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">').match(/src="([^"]*)"/)[1].replaceAll('&amp;','&');
   const metadata = () => ({version:2,path:basePath(state.path),scope:state.scope,revision:state.revision,language:'both'});
-  const reviewed = () => state.seen.has('ja') && state.seen.has('en') && $('pair-reviewed').checked;
   function update() {
     const unavailable = state.busy || !state.ready;
     $('save').textContent = '日英をまとめて保存・公開';
-    $('save').disabled = unavailable || !state.dirty || !reviewed();
-    $('pair-reviewed').disabled = unavailable || state.seen.size !== 2;
-    $('pair-status').textContent = state.seen.size === 2 ? '日英の内容を確認し、チェックを入れると一度に公開できます。' : '言語を切り替えて、日本語とEnglishの両方を確認してください。';
+    $('save').disabled = unavailable || !state.dirty;
     $('ai-export').disabled = unavailable || !$('ai-request').value.trim();
     $('ai-copy').disabled = unavailable || !state.aiExport;
     $('ai-import').disabled = unavailable;
@@ -41,7 +38,6 @@
   }
   function dirty() {
     state.dirty=true; state.contentVersion++; invalidate();
-    state.seen=new Set([language()]); $('pair-reviewed').checked=false;
     status('日英セットに未保存の変更があります'); update();
   }
   function requireReady() {
@@ -90,7 +86,7 @@
     try {
       const data=await GH.load(state.path,state.scope);
       state.loaded=data; state.drafts={...data.html}; state.revision=data.revision; state.dirty=false; state.contentVersion=0;
-      state.seen=new Set(); $('pair-reviewed').checked=false; invalidate(); state.lastExport=null;
+      invalidate(); state.lastExport=null;
       $('scope-hint').textContent=state.scope==='main'?'このページの日本語と英語をまとめて保存します。':'日本語・英語の全ページ共通部分をまとめて保存します。';
       state.savedLabel='保存済みの日英の内容';
       frame();
@@ -121,7 +117,6 @@
   }
   async function save() {
     requireReady(); if(!state.dirty)return;
-    if(!reviewed())throw new Error('日本語と英語の両方を確認してください。');
     busy(true); message(''); status('日本語と英語をまとめて保存中…');
     let published=false;
     try {
@@ -198,7 +193,8 @@
     try{requireReady();busy(true);state.drafts[old]=await serialize();state.path=(next==='en'?'/en':'')+basePath(state.path);options();frame();}
     catch(error){$('language').value=old;message(error.message);busy(false);}
   });
-  $('pair-reviewed').addEventListener('change',update);
+  const showLanguage=()=>{for(const b of document.querySelectorAll('[data-preview-language]'))b.setAttribute('aria-pressed',String(b.dataset.previewLanguage===$('language').value));};
+  for(const b of document.querySelectorAll('[data-preview-language]'))b.addEventListener('click',()=>{if(state.busy||$('language').value===b.dataset.previewLanguage)return;$('language').value=b.dataset.previewLanguage;$('language').dispatchEvent(new Event('change'));});
   $('reload').addEventListener('click',()=>{if(consent())load();});
   $('save').addEventListener('click',()=>save().catch(error=>message(error.message)));
   $('logout').addEventListener('click',()=>{if(!consent())return;GH.logout();state.dirty=false;state.ready=false;state.initialized=false;$('preview').src='about:blank';loginView();busy(false);});
@@ -243,7 +239,7 @@
     if(data.type==='ready'){
       state.ready=true;
       if(state.restore!==null){const html=state.restore;state.restore=null;try{await replace(html);}catch(error){message(error.message);}}
-      state.loading=false;state.seen.add(language());$('frame-loading').hidden=true;busy(false);if(!state.dirty)status(state.savedLabel);update();
+      state.loading=false;showLanguage();$('frame-loading').hidden=true;busy(false);if(!state.dirty)status(state.savedLabel);update();
     }
     if(data.type==='dirty')dirty();
     if(data.type==='serialized'||data.type==='replaced'){
