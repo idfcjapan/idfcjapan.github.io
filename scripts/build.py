@@ -127,14 +127,12 @@ def clean(source,base,footer=False):
             if caption:
                 span=etree.SubElement(a,'span',{'class':'gallery-caption'});span.text=caption
     for form in n.xpath('.//form'):
-        form.set('action','#contact-note');form.set('data-pending-backend','true');form.set('aria-describedby','contact-note')
-        for field in form.xpath('.//div[contains(@class,"cc-m-required")]//input|.//div[contains(@class,"cc-m-required")]//textarea'):
-            field.set('required','required');field.set('aria-required','true')
-        for field in form.xpath('.//input[@type="submit"]'):
-            field.set('type','button');field.set('disabled','disabled');field.set('aria-describedby','contact-note')
-        for label in form.xpath('.//label[@for]'):
-            if not form.xpath('.//*[@id=$ident]',ident=label.get('for')):
-                label.tag='p';label.attrib.pop('for',None)
+        replacement=etree.Element('p')
+        replacement.text='日本側：'
+        mail=etree.SubElement(replacement,'a',{'href':'mailto:idfc.japan@gmail.com'});mail.text='idfc.japan@gmail.com';mail.tail=' ／ ミャンマー側：'
+        mail=etree.SubElement(replacement,'a',{'href':'mailto:idfc.myanmar@gmail.com'});mail.text='idfc.myanmar@gmail.com'
+        replacement.tail=form.tail
+        form.getparent().replace(form,replacement)
     if footer:
         for module in list(n.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," j-facebook ") or contains(concat(" ",normalize-space(@class)," ")," j-twitter ")]')):
             buttons=module.xpath('.//button')
