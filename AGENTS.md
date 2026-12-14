@@ -20,11 +20,14 @@
 - AI help in the editor: WebMCP tools `idfc_read_editing_page` / `idfc_preview_ai_edit`,
   the same steps as `window.IDFCEditor.read()` / `.preview()`, and the AI file
   export/import. All of them only preview; the member presses 保存して公開.
-- Keep the AI editor. The unused legacy public-content sync script and legacy
-  editor analytics panel have been removed; do not reintroduce them. The default
+- Keep the AI editor. The unused legacy public-content sync script has been removed;
+  do not reintroduce it. The editor's 「閲覧数」 dialog (`site/assets/editor/stats.js`,
+  `analytics.js`) reads the Cloudflare counter below with the member's GitHub token. The default
   `npm run build` builds GitHub Pages, not the retired Sites service.
 - Page views are counted by the Cloudflare Worker in `cloudflare-analytics/`
-  (dashboard https://idfc-analytics.idfc-japan.workers.dev/). Leave it as it is.
+  (Worker https://idfc-analytics.idfc-japan.workers.dev/, in the IDFC Cloudflare
+  account idfc.japan@gmail.com). Totals are shown only in the editor, to tokens that
+  can push to this repository; there is no separate dashboard or password.
 - The GitHub public URL is https://idfcjapan.github.io/ (the repository is
   `idfcjapan/idfcjapan.github.io`; it was `idfc-website` and served under
   `/idfc-website/` until 2026-11, moved to the root so Google shows the site

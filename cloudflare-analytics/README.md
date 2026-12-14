@@ -18,12 +18,21 @@ Deploy (from the repository root, after `npx wrangler login`):
     npx wrangler d1 execute idfc-analytics --remote -c cloudflare-analytics/wrangler.jsonc --file cloudflare-analytics/past-views.sql
     npx wrangler deploy -c cloudflare-analytics/wrangler.jsonc
 
-## Member page-view dashboard
+## Page views in the editor
 
-https://idfc-analytics.idfc-japan.workers.dev/ shows the editor's「閲覧数の動向」view
-(`public/`), reading old and new counts together (`combined_page_views_daily`).
-Before deploying the secured version, set a strong unique DASHBOARD_PASSWORD with `npx wrangler secret put DASHBOARD_PASSWORD -c cloudflare-analytics/wrangler.jsonc`. The dashboard and read APIs require HTTP Basic authentication (username: idfc). Without the secret, they fail closed. Public recording remains separate and uses a Cloudflare rate-limit binding (60 requests per minute per connecting IP per location; no IP stored in D1). Do not commit the password. Redeploy the Worker separately from GitHub Pages and check the dashboard and public POST afterward.
+Members see page views in the editor (https://idfcjapan.github.io/edit/, header button
+「閲覧数」), signed in with the same GitHub token they use to save pages. The editor
+(`site/assets/editor/stats.js` + `analytics.js`) sends that token to `/api/pages` and
+`/api/analytics`; the Worker asks GitHub whether the token can push to
+`idfcjapan/idfcjapan.github.io` and only then returns totals (old and new counts
+together, `combined_page_views_daily`). Tokens are never stored: an accepted token's
+SHA-256 is remembered in memory for 5 minutes to avoid asking GitHub on every request.
+CORS allows only https://idfcjapan.github.io (and localhost for testing).
 
-`public/analytics.js` is a copy of `site/assets/editor/analytics.js`, and
-`public/dashboard.css` holds the analytics rules from `site/assets/editor/editor.css`.
-Copy them again if the editor's view changes.
+The Worker's root URL redirects to the editor. There is no separate dashboard password
+any more. Public recording stays separate and uses a Cloudflare rate-limit binding
+(60 requests per minute per connecting IP per location; no IP stored in D1).
+
+Redeploy the Worker separately from GitHub Pages
+(`npx wrangler deploy -c cloudflare-analytics/wrangler.jsonc`, signed in to the IDFC
+Cloudflare account) and check the editor's 「閲覧数」 and the public POST afterwards.

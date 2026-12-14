@@ -7,8 +7,6 @@
   "preview_urls": false,
   // Logs off: request details (which could include IP addresses) are not kept.
   "observability": { "enabled": false },
-  // Dashboard files, served by the Worker with no-store and noindex headers.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "ratelimits": [{ "name": "VIEW_LIMITER", "namespace_id": "20261214", "simple": { "limit": 60, "period": 60 } }],
   "d1_databases": [
     {

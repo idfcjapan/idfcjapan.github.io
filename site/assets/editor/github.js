@@ -313,5 +313,5 @@
   }
 
   window.IDFCGitHub = {BRANCH, BASE, PUBLIC_SITE, CONFIG, EditorError, session, login, logout, load, save, upload,
-    sanitizePair, toDisplay, toSource, revisionOf, hasToken:() => !!storage.read(), locate, localizeShared};
+    sanitizePair, toDisplay, toSource, revisionOf, hasToken:() => !!storage.read(), authToken:() => token || storage.read(), locate, localizeShared};
 })();
