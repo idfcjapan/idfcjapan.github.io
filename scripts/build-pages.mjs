@@ -61,6 +61,14 @@ for (const file of all) {
   let text = await readFile(file, 'utf8');
   if (file.endsWith('.html') && !isEditor(file)) {
     pages++;
+    // Public-only safeguards: preserve legacy content while removing stale application entry points.
+    const englishPage = /<html\b[^>]*lang="en"/.test(text);
+    text = text.replaceAll('idfc-japan@gmail.com', 'idfc.japan@gmail.com');
+    text = text.replaceAll('http://idfc-jp-2016.hatenablog.com/', 'https://idfc-jp-2016.hatenablog.com/');
+    text = text.replace(/<a\b[^>]*\bhref=(['"])(?:https:\/\/forms\.gle\/(?:SRxGT22Tott3Y9v87|6EAP3XeBWQZ8tiyz7|XKHXjX2MzppzTZjS7)|https:\/\/docs\.google\.com\/forms\/d\/(?:1-uepLLfc2CjPv0WPFAuNxpP7V40vQja1hSH07GPopuE|1ybd0fchM4g3i2D4Tn-YYtp-I-AMVkc9tW4n7DI_4VzM|1NO5C1sSvB8er2WVeo_nJeMGHP5KtlIJ_IBsRJyxGSAY)\/edit)(?:\?[^'"]*)?\1[^>]*>[\s\S]*?<\/a>/gi,
+      () => '<span class="closed-application">' + (englishPage ? 'Applications closed' : '募集終了') + '</span>');
+    text = text.replace(/<head>/i, '<head><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'self\'; form-action \'none\'">');
+
     // Select the scripted layout before the first stylesheet can paint. The
     // deferred bundle wires menus after the static page has loaded.
     text = text.replace(/<head>/i, '<head><script>document.documentElement.classList.add("js")</script>');
