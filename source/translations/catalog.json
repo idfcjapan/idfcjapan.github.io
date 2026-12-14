@@ -7446,7 +7446,7 @@
   },
   {
     "id": "6cd92914fd0899b7",
-    "source": "2027パンフレット p.3・20：idfc.japan@gmail.com / 団体概要 p.10：idfc-japan@gmail.com / Brand Proposal p.18：idfc.myanmar@gmail.com",
+    "source": "2027パンフレット p.3・20：idfc.japan@gmail.com / 団体概要 p.10：idfc.japan@gmail.com / Brand Proposal p.18：idfc.myanmar@gmail.com",
     "tag": "td",
     "field": "text",
     "path": "idfc2027/資料/index.html",
@@ -9938,12 +9938,12 @@
   },
   {
     "id": "921529f733c236fa",
-    "source": "Contact Information お問い合わせ先 Mail address idfc-japan@gmail.com Homepage https://idfc-jpn-mmr.jimdofree.com/ Intagram idfc_japan Facebook idfc_2026_japan",
+    "source": "Contact Information お問い合わせ先 Mail address idfc.japan@gmail.com Homepage https://idfc-jpn-mmr.jimdofree.com/ Intagram idfc_japan Facebook idfc_2026_japan",
     "tag": "pre",
     "field": "text",
     "path": "idfc2027/資料/団体概要/index.html",
     "pre": true,
-    "raw": "Contact Information\n お問い合わせ先\n\n\n   Mail address\n   idfc-japan@gmail.com\n\n   Homepage\n   https://idfc-jpn-mmr.jimdofree.com/\n\n   Intagram\n   idfc_japan\n\n   Facebook\n   idfc_2026_japan"
+    "raw": "Contact Information\n お問い合わせ先\n\n\n   Mail address\n   idfc.japan@gmail.com\n\n   Homepage\n   https://idfc-jpn-mmr.jimdofree.com/\n\n   Intagram\n   idfc_japan\n\n   Facebook\n   idfc_2026_japan"
   },
   {
     "id": "9279d6e548e9bb7e",
