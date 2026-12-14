@@ -243,7 +243,7 @@ def sponsorship_proposal():
     return section('brand-proposal-2027','Brand Sponsorship Proposal 2027',body,cite('proposal',2,3))
 
 SOURCE_NOTES=[
-('連絡先メール','2027パンフレット p.3・20：idfc.japan@gmail.com / 団体概要 p.10：idfc-japan@gmail.com / Brand Proposal p.18：idfc.myanmar@gmial.com','日本側メールのドット・ハイフン表記と、ミャンマー側メールの「gmial.com」は要確認。ここでは訂正せず、各資料の表記を保存しています。'),
+('連絡先メール','2027パンフレット p.3・20：idfc.japan@gmail.com / 団体概要 p.10：idfc.japan@gmail.com / Brand Proposal p.18：idfc.myanmar@gmial.com','日本側メールのドット・ハイフン表記と、ミャンマー側メールの「gmial.com」は要確認。ここでは訂正せず、各資料の表記を保存しています。'),
 ('SNS','団体概要 p.10：Instagram「idfc_japan」、Facebook「idfc_2026_japan」/ Brand Proposal p.18：Instagram「idfc_myanmar」','既存サイトのSNSと異なる表記があります。アカウント名・QRコードの遷移先は要確認です。'),
 ('実行委員・メンバー人数','団体概要 p.3：16人（2026年5月現在）/ Brand Proposal p.5：14 dedicated student leaders / 2027パンフレット p.19：女12・男6、文系13・理系5','対象と基準日が揃っていないため、合計人数を一つの数値へ統一していません。'),
 ('2027本会議の人数','Brand Proposal p.17：36 participants in total / 18 students from each country / Including organizing committee members and support staffs from both countries.','学生・実行委員・サポートスタッフを含む人数の内訳は要確認です。'),
