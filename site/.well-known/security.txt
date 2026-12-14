@@ -1,4 +1,4 @@
 Contact: mailto:idfc.japan@gmail.com
 Expires: 2027-12-14T00:00:00Z
 Preferred-Languages: ja, en
-Canonical: https://idfcjapan.github.io/idfc-website/.well-known/security.txt
+Canonical: https://idfcjapan.github.io/.well-known/security.txt
